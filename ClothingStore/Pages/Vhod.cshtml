@@ -1,0 +1,331 @@
+﻿@page
+@model ClothingStore.Pages.VhodModel
+@{
+    ViewData["Title"] = "Вход в аккаунт";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClothingStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 48px 40px;
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+            .login-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+            }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-title {
+            color: #1a202c;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 52px 18px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: inherit;
+        }
+
+            .form-input:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+                transform: translateY(-2px);
+            }
+
+        .input-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus + .input-icon {
+            color: #667eea;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 16px;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn-login:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+            }
+
+            .btn-login:active {
+                transform: translateY(-1px);
+            }
+
+            .btn-login::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+                transition: left 0.5s;
+            }
+
+            .btn-login:hover::before {
+                left: 100%;
+            }
+
+        .alert {
+            border-radius: 16px;
+            border: none;
+            padding: 20px;
+            margin-bottom: 24px;
+            background: #fed7d7;
+            color: #c53030;
+            font-weight: 500;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .register-section {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 28px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .register-text {
+            color: #718096;
+            margin-bottom: 16px;
+        }
+
+        .btn-register {
+            display: inline-block;
+            padding: 14px 32px;
+            background: transparent;
+            border: 2px solid #667eea;
+            border-radius: 16px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+            .btn-register:hover {
+                background: #667eea;
+                color: white;
+                transform: translateY(-2px);
+                text-decoration: none;
+            }
+    </style>
+
+    <!-- Анимации и медиа-запросы вынесены в отдельный стиль -->
+    <style>
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @@media (max-width: 480px) {
+            .login-card {
+                padding: 32px 24px;
+                margin: 10px;
+            }
+
+            .login-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1 class="login-title">Добро пожаловать</h1>
+                <p class="login-subtitle">Войдите в свой аккаунт</p>
+            </div>
+
+            <form method="post">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <div class="input-container">
+                        <input type="email" class="form-input" asp-for="Email" required
+                               placeholder="your@email.com" />
+                        <span class="input-icon">✉️</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Пароль</label>
+                    <div class="input-container">
+                        <input type="password" class="form-input" asp-for="Parol" required
+                               placeholder="Введите пароль" />
+                        <span class="input-icon">🔒</span>
+                    </div>
+                </div>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div class="alert">
+                        <div class="alert-title">
+                            <span>⚠️</span>
+                            Ошибка входа
+                        </div>
+                        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <div>@error.ErrorMessage</div>
+                        }
+                    </div>
+                }
+
+                <button type="submit" class="btn-login">
+                    📝 Войти в аккаунт
+                </button>
+            </form>
+
+            <div class="register-section">
+                <div class="register-text">Ещё нет аккаунта?</div>
+                <a href="/Registratsiya" class="btn-register">Создать аккаунт</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const inputs = document.querySelectorAll('.form-input');
+
+            inputs.forEach(input => {
+                input.addEventListener('focus', function () {
+                    this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1.2)';
+                });
+
+                input.addEventListener('blur', function () {
+                    this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1)';
+                });
+
+                input.addEventListener('input', function () {
+                    if (this.value.length > 0) {
+                        this.style.background = '#f7fafc';
+                    } else {
+                        this.style.background = 'white';
+                    }
+                });
+            });
+
+            const card = document.querySelector('.login-card');
+            card.style.opacity = '0';
+
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.6s ease';
+                card.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

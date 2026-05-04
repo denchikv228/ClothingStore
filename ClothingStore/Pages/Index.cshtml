@@ -1,0 +1,558 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Главная";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClothingStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #ffffff;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+            .nav-link:hover {
+                color: #667eea;
+                background: #f7fafc;
+            }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5568;
+        }
+
+        .user-role {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            background: #e53e3e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-logout:hover {
+                background: #c53030;
+                transform: translateY(-1px);
+            }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+            .hero::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.3);
+            }
+
+            .hero > div {
+                position: relative;
+                z-index: 2;
+                max-width: 800px;
+                padding: 0 20px;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+                font-weight: 800;
+                margin-bottom: 1rem;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+                animation: fadeInUp 1s ease-out;
+            }
+
+            .hero p {
+                font-size: 1.5rem;
+                margin-bottom: 2rem;
+                text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+                animation: fadeInUp 1s ease-out 0.2s both;
+            }
+
+        .hero-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+            .hero-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+            }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Title */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 80px 0 50px;
+            color: #2d3748;
+            position: relative;
+        }
+
+            .section-title::after {
+                content: '';
+                display: block;
+                width: 80px;
+                height: 4px;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                margin: 20px auto;
+                border-radius: 2px;
+            }
+
+        /* Products Grid */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #f7fafc;
+        }
+
+            .product-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            }
+
+            .product-card img {
+                width: 100%;
+                height: 250px;
+                object-fit: cover;
+                transition: transform 0.3s ease;
+            }
+
+            .product-card:hover img {
+                transform: scale(1.05);
+            }
+
+        .product-info {
+            padding: 25px;
+        }
+
+            .product-info h3 {
+                font-size: 1.3rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                color: #2d3748;
+            }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .product-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+            .product-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            }
+
+        /* Features Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 30px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d3748;
+        }
+
+        .feature p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e0;
+            line-height: 1.6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+            .footer-section a:hover {
+                color: #667eea;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+        }
+
+        /* Animations */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .hero {
+                height: 60vh;
+                margin-top: 120px;
+            }
+
+                .hero h1 {
+                    font-size: 2rem;
+                }
+
+            .hero-btn {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="logo">ClothingStore</a>
+            <div class="nav-links">
+                <a href="/Tovary" class="nav-link">Каталог</a>
+
+                @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                {
+                    <a href="/Korzina" class="nav-link">Корзина</a>
+                    <a href="/Profil" class="nav-link">Профиль</a>
+                    <a href="/Zakaz/MoiZakazy" class="nav-link">Мои заказы</a>
+
+                    <div class="user-info">
+                        <span class="user-role">@HttpContext.Session.GetString("UserRole")</span>
+                        <a href="/Vykhod" class="btn-logout">Выйти</a>
+                    </div>
+                }
+                else
+                {
+                    <a href="/Vhod" class="nav-link">Войти</a>
+                    <a href="/Registratsiya" class="nav-link">Регистрация</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div>
+            <h1>Новая коллекция</h1>
+            <p>Стильные вещи по доступным ценам с бесплатной доставкой</p>
+            <a href="/Tovary" class="hero-btn">Смотреть каталог</a>
+        </div>
+    </section>
+
+    <!-- Popular Products -->
+    <div class="container">
+        <h2 class="section-title">Популярные товары</h2>
+        <div class="products">
+            @foreach (var t in Model.Tovary)
+            {
+                <div class="product-card">
+                    <img src="@(t.Foto ?? "/img/no-photo.jpg")" alt="@t.Nazvanie" />
+                    <div class="product-info">
+                        <h3>@t.Nazvanie</h3>
+                        <div class="price">@t.Tsena.ToString("N2") BYN</div>
+                        <a href="/Tovary/Details/@t.TovarId" class="product-btn">Подробнее</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="container">
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🚚</div>
+                <h3>Бесплатная доставка</h3>
+                <p>Бесплатная доставка по всему городу при заказе от 3000 рублей</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">↩️</div>
+                <h3>Легкий возврат</h3>
+                <p>Возврат товара в течение 14 дней без лишних вопросов</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <h3>Безопасная оплата</h3>
+                <p>Безопасные способы оплаты для вашего спокойствия</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📞</div>
+                <h3>Поддержка 24/7</h3>
+                <p>Наша служба поддержки всегда готова помочь вам</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ClothingStore</h3>
+                <p>Мы создаем стильную и качественную одежду для каждого. Присоединяйтесь к нашему сообществу модных людей!</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📧 info@clothingstore.ru</p>
+                <p>📞 +375 (29) 218-85-18</p>
+                <p>📍 Полоцк, ул. Хруцкого, 5/3</p>
+            </div>
+            <div class="footer-section">
+                <h3>Быстрые ссылки</h3>
+                <a href="/Tovary">Каталог</a>
+                @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                {
+                    <a href="/Korzina">Корзина</a>
+                    <a href="/Profil">Профиль</a>
+                    <a href="/Zakaz/MoiZakazy">Мои заказы</a>
+                    <a href="/Vykhod">Выйти</a>
+                }
+                else
+                {
+                    <a href="/Vhod">Войти</a>
+                    <a href="/Registratsiya">Регистрация</a>
+                }
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 ClothingStore. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Анимация появления карточек товаров
+        document.addEventListener('DOMContentLoaded', function () {
+            const productCards = document.querySelectorAll('.product-card');
+
+            productCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+        });
+    </script>
+</body>
+</html>

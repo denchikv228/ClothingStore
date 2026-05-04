@@ -1,0 +1,741 @@
+﻿@page
+@model ClothingStore.Pages.Admin.Tovary.StockModel
+@{
+    ViewData["Title"] = "Управление остатками";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClothingStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+            .nav-link:hover {
+                color: #667eea;
+                background: #f7fafc;
+            }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5568;
+        }
+
+        .user-role {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            background: #e53e3e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-logout:hover {
+                background: #c53030;
+                transform: translateY(-1px);
+            }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+            .btn-outline:hover {
+                background: #667eea;
+                color: white;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+        }
+
+            .btn-success:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+            }
+
+        .btn-outline-primary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+            .btn-outline-primary:hover {
+                background: #667eea;
+                color: white;
+            }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.85rem;
+        }
+
+        /* Messages */
+        .message {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .message-success {
+            background: #f0fff4;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .message-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: auto;
+            color: #718096;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: #f7fafc;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .empty-state h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+
+        .empty-state p {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+            .product-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+
+        .product-header {
+            background: #f7fafc;
+            padding: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .product-category {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .stock-items {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+            .stock-item:last-child {
+                border-bottom: none;
+            }
+
+        .size-info {
+            flex: 1;
+        }
+
+        .size-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 4px;
+        }
+
+        .current-stock {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        .stock-zero {
+            color: #e53e3e;
+            font-weight: 600;
+        }
+
+        .stock-available {
+            color: #48bb78;
+            font-weight: 600;
+        }
+
+        .stock-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .stock-input {
+            width: 80px;
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+            .stock-input:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+        .no-sizes {
+            text-align: center;
+            padding: 30px 20px;
+            color: #718096;
+        }
+
+        .no-sizes-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .product-footer {
+            background: white;
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e0;
+            line-height: 1.6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+            .footer-section a:hover {
+                color: #667eea;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+        }
+
+        /* Animations */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .page-title {
+                font-size: 2rem;
+                text-align: center;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stock-item {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .stock-form {
+                justify-content: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .product-card {
+                margin: 0 -10px;
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="logo">ClothingStore</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Главная</a>
+                <a href="/Tovary" class="nav-link">Каталог</a>
+
+                @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                {
+                    <a href="/Korzina" class="nav-link">Корзина</a>
+                    <a href="/Profil" class="nav-link">Профиль</a>
+
+                    <div class="user-info">
+                        <span class="user-role">@HttpContext.Session.GetString("UserRole")</span>
+                        <a href="/Vykhod" class="btn-logout">Выйти</a>
+                    </div>
+                }
+                else
+                {
+                    <a href="/Vhod" class="nav-link">Войти</a>
+                    <a href="/Registratsiya" class="nav-link">Регистрация</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Управление остатками на складе</h1>
+            <a href="/Admin/Tovary" class="btn btn-outline">
+                ← Назад к товарам
+            </a>
+        </div>
+
+        <!-- Сообщения -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="message message-success">
+                <div>✅</div>
+                <div>@TempData["Success"]</div>
+                <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'">×</button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="message message-error">
+                <div>⚠️</div>
+                <div>@TempData["Error"]</div>
+                <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'">×</button>
+            </div>
+        }
+
+        @if (!Model.Tovary.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-icon">📦</div>
+                <h2>Товаров пока нет</h2>
+                <p>Добавьте товары для управления остатками</p>
+                <a href="/Admin/Tovary/Create" class="btn btn-primary">Добавить товар</a>
+            </div>
+        }
+        else
+        {
+            <div class="products-grid">
+                @foreach (var tovar in Model.Tovary)
+                {
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-title">@tovar.Nazvanie</div>
+                            <span class="product-category">@tovar.Kategoria?.Nazvanie</span>
+                        </div>
+
+                        <div class="product-body">
+                            @if (tovar.Razmery != null && tovar.Razmery.Any())
+                            {
+                                <div class="stock-items">
+                                    @foreach (var razmer in tovar.Razmery)
+                                    {
+                                        <div class="stock-item">
+                                            <div class="size-info">
+                                                <div class="size-name">Размер: @razmer.Razmer.Znachenie</div>
+                                                <div class="current-stock">
+                                                    Текущее количество:
+                                                    <span class="@(razmer.KolichestvoNaSklade == 0 ? "stock-zero" : "stock-available")">
+                                                        @razmer.KolichestvoNaSklade шт.
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <form method="post" asp-page-handler="UpdateStock" class="stock-form update-stock-form" data-size="@razmer.Razmer.Znachenie">
+                                                <input type="hidden" asp-for="RazmernyyRyadId" value="@razmer.RazmernyyRyadId" />
+                                                <input type="number" asp-for="Kolichestvo"
+                                                       value="@razmer.KolichestvoNaSklade"
+                                                       min="0" max="1000"
+                                                       class="stock-input" />
+                                                <button type="submit" class="btn btn-success btn-sm">
+                                                    💾
+                                                </button>
+                                            </form>
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="no-sizes">
+                                    <div class="no-sizes-icon">⚠️</div>
+                                    <div>Нет размеров</div>
+                                    <small>Добавьте размеры для этого товара</small>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="product-footer">
+                            <a href="/Admin/Tovary/Edit/@tovar.TovarId" class="btn btn-outline-primary btn-sm">
+                                ✏️ Редактировать товар
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ClothingStore</h3>
+                    <p>Мы создаем стильную и качественную одежду для каждого. Присоединяйтесь к нашему сообществу модных людей!</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📧 info@clothingstore.ru</p>
+                    <p>📞 +375 (29) 218-85-18</p>
+                    <p>📍 Полоцк, ул. Хруцкого, 5/3</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <a href="/">Главная</a>
+                    <a href="/Tovary">Каталог</a>
+                    @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                    {
+                        <a href="/Korzina">Корзина</a>
+                        <a href="/Profil">Профиль</a>
+                        <a href="/Admin/Tovary">Управление товарами</a>
+                        <a href="/Admin/Tovary/Stock">Управление остатками</a>
+                        <a href="/Vykhod">Выйти</a>
+                    }
+                    else
+                    {
+                        <a href="/Vhod">Войти</a>
+                        <a href="/Registratsiya">Регистрация</a>
+                    }
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ClothingStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Автоматическое скрытие сообщений через 5 секунд
+            setTimeout(() => {
+                const messages = document.querySelectorAll('.message');
+                messages.forEach(message => {
+                    message.style.transition = 'opacity 0.5s ease';
+                    message.style.opacity = '0';
+                    setTimeout(() => {
+                        if (message.parentNode) {
+                            message.parentNode.removeChild(message);
+                        }
+                    }, 500);
+                });
+            }, 5000);
+
+            // Обработка форм обновления остатков
+            const updateForms = document.querySelectorAll('.update-stock-form');
+            updateForms.forEach(form => {
+                form.addEventListener('submit', function (e) {
+                    const input = this.querySelector('input[type="number"]');
+                    const quantity = parseInt(input.value);
+                    const size = this.getAttribute('data-size');
+
+                    if (quantity === 0) {
+                        if (!confirm(`Вы уверены, что хотите установить количество 0 для размера ${size}? Товар будет отображаться как отсутствующий.`)) {
+                            e.preventDefault();
+                            return false;
+                        }
+                    }
+
+                    // Показать индикатор загрузки
+                    const button = this.querySelector('button[type="submit"]');
+                    const originalHtml = button.innerHTML;
+                    button.innerHTML = '⏳';
+                    button.disabled = true;
+
+                    setTimeout(() => {
+                        button.innerHTML = originalHtml;
+                        button.disabled = false;
+                    }, 1000);
+                });
+            });
+
+            // Анимация появления карточек
+            const productCards = document.querySelectorAll('.product-card');
+            productCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+﻿@page
+@model ClothingStore.Pages.RegistratsiyaModel
+@{
+    ViewData["Title"] = "Регистрация";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClothingStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 48px 40px;
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+            .register-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+            }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .register-title {
+            color: #1a202c;
+            font-weight: 800;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .register-subtitle {
+            color: #718096;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-label {
+            display: block;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: inherit;
+        }
+
+            .form-input:focus {
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+                transform: translateY(-2px);
+            }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus + .input-icon {
+            color: #667eea;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .btn-register {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 16px;
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn-register:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+            }
+
+        .alert {
+            border-radius: 12px;
+            border: none;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #2f855a;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+
+        .alert-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .errors-list {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+            .errors-list li {
+                margin-bottom: 5px;
+                font-size: 0.9rem;
+            }
+
+        .login-section {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .login-text {
+            color: #718096;
+            margin-bottom: 16px;
+        }
+
+        .btn-login {
+            display: inline-block;
+            padding: 12px 28px;
+            background: transparent;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+            .btn-login:hover {
+                background: #667eea;
+                color: white;
+                transform: translateY(-2px);
+                text-decoration: none;
+            }
+
+        .required::after {
+            content: " *";
+            color: #e53e3e;
+        }
+
+        .field-error {
+            border-color: #e53e3e !important;
+        }
+
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.8rem;
+            margin-top: 5px;
+            display: block;
+        }
+    </style>
+
+    <style>
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .register-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @@media (max-width: 600px) {
+            .register-card {
+                padding: 32px 24px;
+                margin: 10px;
+            }
+
+            .register-title {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h1 class="register-title">Создать аккаунт</h1>
+                <p class="register-subtitle">Присоединяйтесь к нашему сообществу</p>
+            </div>
+
+            <form method="post">
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert @(Model.IsSuccess ? "alert-success" : "alert-error")">
+                        <div class="alert-title">
+                            <span>@(Model.IsSuccess ? "✅" : "⚠️")</span>
+                            @Model.Message
+                        </div>
+                        @if (Model.Errors.Any())
+                        {
+                            <ul class="errors-list">
+                                @foreach (var error in Model.Errors)
+                                {
+                                    <li>@error</li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                }
+
+                <!-- Основная информация -->
+                <div class="form-group">
+                    <label class="form-label required">Имя</label>
+                    <div class="input-container">
+                        <input type="text" class="form-input" asp-for="Form.Imya" required
+                               placeholder="Введите ваше имя" />
+                        <span class="input-icon">👤</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Почта</label>
+                    <div class="input-container">
+                        <input type="email" class="form-input" asp-for="Form.Pochta" required
+                               placeholder="your@email.com" />
+                        <span class="input-icon">✉️</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">Пароль</label>
+                    <div class="input-container">
+                        <input type="password" class="form-input" asp-for="Form.Parol" required
+                               placeholder="Создайте надежный пароль" />
+                        <span class="input-icon">🔒</span>
+                    </div>
+                </div>
+
+                <!-- Адрес в две колонки -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Город</label>
+                        <div class="input-container">
+                            <input type="text" class="form-input" asp-for="Form.Gorod"
+                                   placeholder="Город" />
+                            <span class="input-icon">🏙️</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Улица</label>
+                        <div class="input-container">
+                            <input type="text" class="form-input" asp-for="Form.Ulitsa"
+                                   placeholder="Улица" />
+                            <span class="input-icon">🏘️</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Дом</label>
+                        <div class="input-container">
+                            <input type="text" class="form-input" asp-for="Form.Dom"
+                                   placeholder="Номер дома" />
+                            <span class="input-icon">🏠</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Квартира</label>
+                        <div class="input-container">
+                            <input type="text" class="form-input" asp-for="Form.Kvartira"
+                                   placeholder="Номер квартиры" />
+                            <span class="input-icon">🚪</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Индекс</label>
+                    <div class="input-container">
+                        <input type="text" class="form-input" asp-for="Form.Indeks"
+                               placeholder="Почтовый индекс (6 цифр)" />
+                        <span class="input-icon">📮</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-register">
+                    📝 Создать аккаунт
+                </button>
+            </form>
+
+            <div class="login-section">
+                <div class="login-text">Уже есть аккаунт?</div>
+                <a href="/Vhod" class="btn-login">Войти в аккаунт</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const inputs = document.querySelectorAll('.form-input');
+
+            inputs.forEach(input => {
+                input.addEventListener('focus', function () {
+                    this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1.2)';
+                });
+
+                input.addEventListener('blur', function () {
+                    this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1)';
+                });
+
+                input.addEventListener('input', function () {
+                    if (this.value.length > 0) {
+                        this.style.background = '#f7fafc';
+                    } else {
+                        this.style.background = 'white';
+                    }
+                });
+            });
+
+            const card = document.querySelector('.register-card');
+            card.style.opacity = '0';
+
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.6s ease';
+                card.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

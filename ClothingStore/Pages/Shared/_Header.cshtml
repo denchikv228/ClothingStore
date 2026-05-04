@@ -1,0 +1,25 @@
+﻿<header>
+    <nav>
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/Tovary">Каталог</a></li>
+            <li><a href="/Korzina">Корзина</a></li>
+            <li><a href="/Profil">Профиль</a></li>
+
+            @if (Context.Session.GetInt32("PolzovatelId") == null)
+            {
+                <li><a href="/Vhod">Вход</a></li>
+                <li><a href="/Registratsiya">Регистрация</a></li>
+            }
+            @if (Context.Session.GetString("UserRole") == "Админ")
+{
+    <li><a href="/Admin">Админ</a></li>
+}
+
+            else
+            {
+                <li><a href="/Vykhod">Выход</a></li>
+            }
+        </ul>
+    </nav>
+</header>

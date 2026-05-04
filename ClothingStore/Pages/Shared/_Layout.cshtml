@@ -1,0 +1,91 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+@using ClothingStore.Data
+@using Microsoft.EntityFrameworkCore
+@inject ClothingStore.Data.StoreContext _context
+
+@{
+    var userId = HttpContextAccessor.HttpContext?.Session.GetInt32("PolzovatelId");
+    var userRole = HttpContextAccessor.HttpContext?.Session.GetString("UserRole");
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClothingStore</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+    <header>
+        <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+            <div><a href="/" style="font-weight:bold; font-size:1.2rem;">ClothingStore</a></div>
+
+            <nav style="display:flex; gap:20px; align-items:center;">
+                @if (userId != null)
+                {
+                    if (userRole == "Админ")
+                    {
+                        <!-- Шапка администратора -->
+                        <a href="/Admin" class="btn btn-outline-primary btn-sm">Админ-панель</a>
+                        <a href="/Tovary">Каталог</a>
+                        <a href="/Profil">Профиль</a>
+                        <a href="/Vykhod" class="text-danger">Выйти</a>
+                    }
+                    else
+                    {
+                        <!-- Шапка клиента -->
+                        <a href="/">Главная</a>
+                        <a href="/Tovary">Каталог</a>
+                        <a href="/Korzina">Корзина</a>
+                        <a href="/Profil">Профиль</a>
+                        <a href="/Vykhod">Выйти</a>
+                    }
+                }
+                else
+                {
+                    <a href="/">Главная</a>
+                    <a href="/Tovary">Каталог</a>
+                    <a href="/Vhod">Войти</a>
+                    <a href="/Registratsiya" class="btn btn-primary btn-sm">Регистрация</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" style="display:flex; gap:30px; margin-top:30px;">
+        <!-- Категории слева -->
+        <aside style="width:250px; background:white; padding:20px; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.1);">
+            <h3>Категории</h3>
+            <ul style="list-style:none; padding:0;">
+                <li><a href="/Tovary" style="display:block; padding:10px; border-bottom:1px solid #eee;">Все товары</a></li>
+                @{
+                    var cats = await _context.Kategorii.ToListAsync();
+                }
+                @foreach (var c in cats)
+                {
+                    <li>
+                        <a href="/Tovary?kategoriaId=@c.KategoriaId"
+                           style="display:block; padding:10px; border-bottom:1px solid #eee;">
+                            @c.Nazvanie
+                        </a>
+                    </li>
+                }
+            </ul>
+        </aside>
+
+        <main style="flex:1;">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        <div class="container text-center" style="margin-top:60px; padding:30px; background:#2c3e50; color:white;">
+            © 2025 ClothingStore — курсовая работа по БД
+        </div>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

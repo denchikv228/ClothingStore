@@ -1,0 +1,903 @@
+﻿@page
+@model ClothingStore.Pages.Admin.Zakazy.IndexModel
+@{
+    ViewData["Title"] = "Управление заказами";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClothingStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+            .nav-link:hover {
+                color: #667eea;
+                background: #f7fafc;
+            }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5568;
+        }
+
+        .user-role {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            background: #e53e3e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-logout:hover {
+                background: #c53030;
+                transform: translateY(-1px);
+            }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.2rem;
+            color: #718096;
+        }
+
+        /* Stats and Filters */
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            color: #718096;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .filter-select {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #2d3748;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            min-width: 180px;
+        }
+
+            .filter-select:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+            .btn-outline:hover {
+                background: #667eea;
+                color: white;
+            }
+
+        /* Alerts */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .alert-success {
+            background: #f0fff4;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-dismissible {
+            position: relative;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: auto;
+            color: #718096;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            background: #f7fafc;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+
+        .empty-state h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #4a5568;
+        }
+
+        .empty-state p {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        /* Orders Grid */
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+            .order-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            }
+
+        .order-header {
+            padding: 20px;
+            color: white;
+        }
+
+        .order-header-ozformlen {
+            background: linear-gradient(135deg, #ed8936, #dd6b20);
+        }
+
+        .order-header-v-puti {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+        }
+
+        .order-header-v-ozhidanii {
+            background: linear-gradient(135deg, #667eea, #5a67d8);
+        }
+
+        .order-header-zavershon {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+
+        .order-header-default {
+            background: linear-gradient(135deg, #a0aec0, #718096);
+        }
+
+        .order-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .order-date {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .status-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .order-body {
+            padding: 20px;
+        }
+
+        .order-section {
+            margin-bottom: 20px;
+        }
+
+            .order-section:last-child {
+                margin-bottom: 0;
+            }
+
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #718096;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .customer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .customer-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .customer-email {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .order-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #48bb78;
+        }
+
+        /* Form Elements */
+        .status-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .status-select {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #2d3748;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+            .status-select:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            }
+
+        /* Order Items */
+        .items-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+            .item-row:last-child {
+                border-bottom: none;
+            }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 2px;
+        }
+
+        .item-details {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: #48bb78;
+        }
+
+        .order-footer {
+            background: #f7fafc;
+            padding: 15px 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        .footer-total {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e0;
+            line-height: 1.6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+            .footer-section a:hover {
+                color: #667eea;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+        }
+
+        /* Animations */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .order-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .orders-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .status-form {
+                flex-direction: column;
+            }
+
+            .controls-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filters {
+                justify-content: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .order-card {
+                margin: 0 -10px;
+                border-radius: 12px;
+            }
+
+            .filters {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="logo">ClothingStore</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Главная</a>
+                <a href="/Tovary" class="nav-link">Каталог</a>
+
+                @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                {
+                    <a href="/Korzina" class="nav-link">Корзина</a>
+                    <a href="/Profil" class="nav-link">Профиль</a>
+
+                    <div class="user-info">
+                        <span class="user-role">@HttpContext.Session.GetString("UserRole")</span>
+                        <a href="/Vykhod" class="btn-logout">Выйти</a>
+                    </div>
+                }
+                else
+                {
+                    <a href="/Vhod" class="nav-link">Войти</a>
+                    <a href="/Registratsiya" class="nav-link">Регистрация</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Управление заказами</h1>
+            <p class="page-subtitle">Панель управления заказами клиентов</p>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-row">
+            <div class="stats-badge">@Model.Zakazy.Count заказов</div>
+            <div class="filters">
+                <span class="filter-label">Фильтр по статусу:</span>
+                <select id="statusFilter" class="filter-select" onchange="filterOrders()">
+                    <option value="all">Все заказы</option>
+                    <option value="Оформлен">Оформлен</option>
+                    <option value="В пути">В пути</option>
+                    <option value="В ожидании получения">В ожидании получения</option>
+                    <option value="Завершён">Завершён</option>
+                </select>
+                <button type="button" class="btn btn-outline" onclick="resetFilters()">
+                    🔄 Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- Сообщения -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible">
+                <div>✅</div>
+                <div>@TempData["Success"]</div>
+                <button type="button" class="btn-close" onclick="this.parentElement.style.display='none'">×</button>
+            </div>
+        }
+
+        @if (!Model.Zakazy.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-state-icon">📦</div>
+                <h2>Заказов пока нет</h2>
+                <p>Когда клиенты будут делать заказы, они появятся здесь</p>
+            </div>
+        }
+        else
+        {
+            <div class="orders-grid" id="ordersContainer">
+                @foreach (var zakaz in Model.Zakazy)
+                {
+                    <div class="order-card" data-status="@zakaz.Status.ToLower().Replace(" ", "-")">
+                        <!-- Заголовок заказа -->
+                        <div class="order-header @GetStatusHeaderClass(zakaz.Status)">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="order-title">Заказ #@zakaz.ZakazId</div>
+                                    <div class="order-date">
+                                        @zakaz.DataZakaza.ToString("dd.MM.yyyy в HH:mm")
+                                    </div>
+                                </div>
+                                <span class="status-badge">@zakaz.Status</span>
+                            </div>
+                        </div>
+
+                        <div class="order-body">
+                            <!-- Информация о клиенте -->
+                            <div class="order-section">
+                                <div class="section-title">КЛИЕНТ</div>
+                                @if (zakaz.Polzovatel != null)
+                                {
+                                    <div class="customer-info">
+                                        <div class="flex-grow-1">
+                                            <div class="customer-name">@zakaz.Polzovatel.Imya</div>
+                                            <div class="customer-email">@zakaz.Polzovatel.Pochta</div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span style="color: #e53e3e;">Клиент удалён</span>
+                                }
+                            </div>
+
+                            <!-- Сумма заказа -->
+                            <div class="order-section">
+                                <div class="section-title">СУММА ЗАКАЗА</div>
+                                <div class="order-amount">@zakaz.Stoimost.ToString("N2") BYN</div>
+                            </div>
+
+                            <!-- Смена статуса -->
+                            <div class="order-section">
+                                <div class="section-title">ИЗМЕНИТЬ СТАТУС</div>
+                                <form method="post" asp-page-handler="UpdateStatus" class="status-form">
+                                    <input type="hidden" name="id" value="@zakaz.ZakazId" />
+                                    <select name="status" class="status-select">
+                                        <option value="Оформлен" selected="@(zakaz.Status == "Оформлен")">🟡 Оформлен</option>
+                                        <option value="В пути" selected="@(zakaz.Status == "В пути")">🚚 В пути</option>
+                                        <option value="В ожидании получения" selected="@(zakaz.Status == "В ожидании получения")">📦 В ожидании получения</option>
+                                        <option value="Завершён" selected="@(zakaz.Status == "Завершён")">✅ Завершён</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary">
+                                        💾
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Детали заказа -->
+                            <div class="order-section">
+                                <div class="section-title">СОДЕРЖИМОЕ ЗАКАЗА</div>
+                                <div class="items-list">
+                                    @if (zakaz.Pozitsii != null && zakaz.Pozitsii.Any())
+                                    {
+                                        foreach (var item in zakaz.Pozitsii)
+                                        {
+                                            <div class="item-row">
+                                                <div class="item-info">
+                                                    <div class="item-name">@item.Kolichestvo × @(item.RazmernyyRyad?.Tovar?.Nazvanie ?? "Товар удалён")</div>
+                                                    <div class="item-details">
+                                                        Размер: @(item.RazmernyyRyad?.Razmer?.Znachenie ?? "—") •
+                                                        @item.TsenaNaMomentPokupki.ToString("N2") BYN/шт
+                                                    </div>
+                                                </div>
+                                                <div class="item-price">
+                                                    @((item.Kolichestvo * item.TsenaNaMomentPokupki).ToString("N2")) BYN
+                                                </div>
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div style="text-align: center; padding: 20px; color: #718096;">
+                                            <div style="font-size: 2rem; margin-bottom: 10px;">📭</div>
+                                            <div>Нет товаров в заказе</div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Футер заказа -->
+                        <div class="order-footer">
+                            <div class="footer-info">
+                                <div>ID: @zakaz.ZakazId</div>
+                                <div class="footer-total">Итого: @zakaz.Stoimost.ToString("N2") BYN</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ClothingStore</h3>
+                    <p>Мы создаем стильную и качественную одежду для каждого. Присоединяйтесь к нашему сообществу модных людей!</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📧 info@clothingstore.ru</p>
+                    <p>📞 +375 (29) 218-85-18</p>
+                    <p>📍 Полоцк, ул. Хруцкого, 5/3</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <a href="/">Главная</a>
+                    <a href="/Tovary">Каталог</a>
+                    @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                    {
+                        <a href="/Korzina">Корзина</a>
+                        <a href="/Profil">Профиль</a>
+                        <a href="/Admin/Zakazy">Управление заказами</a>
+                        <a href="/Vykhod">Выйти</a>
+                    }
+                    else
+                    {
+                        <a href="/Vhod">Войти</a>
+                        <a href="/Registratsiya">Регистрация</a>
+                    }
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ClothingStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Функция фильтрации заказов
+        function filterOrders() {
+            const filter = document.getElementById('statusFilter').value;
+            const orders = document.querySelectorAll('.order-card');
+            let visibleCount = 0;
+
+            orders.forEach(order => {
+                if (filter === 'all' || order.getAttribute('data-status') === filter.toLowerCase().replace(' ', '-')) {
+                    order.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    order.style.display = 'none';
+                }
+            });
+
+            // Обновляем счетчик
+            const statsBadge = document.querySelector('.stats-badge');
+            if (statsBadge) {
+                if (filter === 'all') {
+                    statsBadge.textContent = '@Model.Zakazy.Count заказов';
+                } else {
+                    statsBadge.textContent = `${visibleCount} заказов (${filter})`;
+                }
+            }
+        }
+
+        // Функция сброса фильтров
+        function resetFilters() {
+            document.getElementById('statusFilter').value = 'all';
+            filterOrders();
+        }
+
+        // Анимация появления
+        document.addEventListener('DOMContentLoaded', function () {
+            const orderCards = document.querySelectorAll('.order-card');
+
+            orderCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+
+            // Автоматическое скрытие уведомлений через 4 секунды
+            setTimeout(() => {
+                const alerts = document.querySelectorAll('.alert');
+                alerts.forEach(alert => {
+                    alert.style.transition = 'opacity 0.5s ease';
+                    alert.style.opacity = '0';
+                    setTimeout(() => {
+                        if (alert.parentNode) {
+                            alert.parentNode.removeChild(alert);
+                        }
+                    }, 500);
+                });
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
+
+@functions {
+    private string GetStatusHeaderClass(string status)
+    {
+        return status switch
+        {
+            "Оформлен" => "order-header-ozformlen",
+            "В пути" => "order-header-v-puti",
+            "В ожидании получения" => "order-header-v-ozhidanii",
+            "Завершён" => "order-header-zavershon",
+            _ => "order-header-default"
+        };
+    }
+}

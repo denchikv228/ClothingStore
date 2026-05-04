@@ -1,0 +1,568 @@
+﻿@page
+@model ClothingStore.Pages.Admin.Tovary.CreateModel
+@{
+    ViewData["Title"] = "Добавить товар";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ClothingStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+            .nav-link:hover {
+                color: #667eea;
+                background: #f7fafc;
+            }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #4a5568;
+        }
+
+        .user-role {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            background: #e53e3e;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-logout:hover {
+                background: #c53030;
+                transform: translateY(-1px);
+            }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: #718096;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+            color: #2d3748;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #667eea;
+                box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            }
+
+            .form-control::placeholder {
+                color: #a0aec0;
+            }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+            padding-right: 40px;
+        }
+
+        /* File Upload */
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .file-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border: 2px dashed #cbd5e0;
+            border-radius: 8px;
+            background: #f7fafc;
+            color: #4a5568;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+            .file-label:hover {
+                border-color: #667eea;
+                background: #edf2f7;
+            }
+
+        .file-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+            .btn-outline:hover {
+                background: #667eea;
+                color: white;
+            }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Message */
+        .message {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .message-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #feb2b2;
+        }
+
+        .message-success {
+            background: #f0fff4;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: linear-gradient(135deg, #2d3748, #1a202c);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e0;
+            line-height: 1.6;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+            .footer-section a:hover {
+                color: #667eea;
+            }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #4a5568;
+            color: #a0aec0;
+        }
+
+        /* Animations */
+        @@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @@media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-container {
+                margin: 0 -10px;
+                border-radius: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="/" class="logo">ClothingStore</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Главная</a>
+                <a href="/Tovary" class="nav-link">Каталог</a>
+
+                @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                {
+                    <a href="/Korzina" class="nav-link">Корзина</a>
+                    <a href="/Profil" class="nav-link">Профиль</a>
+
+                    <div class="user-info">
+                        <span class="user-role">@HttpContext.Session.GetString("UserRole")</span>
+                        <a href="/Vykhod" class="btn-logout">Выйти</a>
+                    </div>
+                }
+                else
+                {
+                    <a href="/Vhod" class="nav-link">Войти</a>
+                    <a href="/Registratsiya" class="nav-link">Регистрация</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Добавить новый товар</h1>
+            <p class="page-subtitle">Заполните информацию о новом товаре</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Message))
+        {
+            <div class="message message-error">
+                <div>⚠️</div>
+                <div>@Model.Message</div>
+            </div>
+        }
+
+        <form method="post" enctype="multipart/form-data" class="form-container">
+            <div class="form-group">
+                <label class="form-label" asp-for="Tovar.Nazvanie">Название товара</label>
+                <input asp-for="Tovar.Nazvanie" class="form-control" placeholder="Введите название товара" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" asp-for="Tovar.Opisanie">Описание</label>
+                <textarea asp-for="Tovar.Opisanie" class="form-control" placeholder="Подробное описание товара..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" asp-for="Tovar.Tsena">Цена</label>
+                <input asp-for="Tovar.Tsena" type="number" step="0.01" class="form-control" placeholder="0.00" required />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" asp-for="Tovar.Tsvet">Цвет</label>
+                <input asp-for="Tovar.Tsvet" class="form-control" placeholder="Укажите цвет товара" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" asp-for="Tovar.KategoriaId">Категория</label>
+                <select asp-for="Tovar.KategoriaId" class="form-control" asp-items="Model.Kategorii">
+                    <option value="">Выберите категорию</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Фотография товара</label>
+                <div class="file-upload">
+                    <input type="file" asp-for="FotoFile" class="file-input" id="fotoFile" accept="image/*" />
+                    <label class="file-label" for="fotoFile">
+                        <span class="file-icon">📷</span>
+                        <span id="fileText">Выберите файл изображения</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/Admin/Tovary" class="btn btn-outline">← Назад к списку</a>
+                <button type="submit" class="btn btn-primary">
+                    ➕ Добавить товар
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ClothingStore</h3>
+                    <p>Мы создаем стильную и качественную одежду для каждого. Присоединяйтесь к нашему сообществу модных людей!</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📧 info@clothingstore.ru</p>
+                    <p>📞 +375 (29) 218-85-18</p>
+                    <p>📍 Полоцк, ул. Хруцкого, 5/3</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Быстрые ссылки</h3>
+                    <a href="/">Главная</a>
+                    <a href="/Tovary">Каталог</a>
+                    @if (HttpContext.Session.GetInt32("PolzovatelId") != null)
+                    {
+                        <a href="/Korzina">Корзина</a>
+                        <a href="/Profil">Профиль</a>
+                        <a href="/Admin/Tovary">Управление товарами</a>
+                        <a href="/Vykhod">Выйти</a>
+                    }
+                    else
+                    {
+                        <a href="/Vhod">Войти</a>
+                        <a href="/Registratsiya">Регистрация</a>
+                    }
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ClothingStore. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Обработка отображения имени выбранного файла
+        document.getElementById('fotoFile').addEventListener('change', function (e) {
+            const fileText = document.getElementById('fileText');
+            if (this.files.length > 0) {
+                fileText.textContent = this.files[0].name;
+            } else {
+                fileText.textContent = 'Выберите файл изображения';
+            }
+        });
+
+        // Анимация появления формы
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.querySelector('.form-container');
+            form.style.opacity = '0';
+            form.style.transform = 'translateY(20px)';
+
+            setTimeout(() => {
+                form.style.transition = 'all 0.6s ease';
+                form.style.opacity = '1';
+                form.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
